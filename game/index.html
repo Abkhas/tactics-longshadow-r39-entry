@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LONGSHADOW — damage = shadow length × 2</title>
+<style>
+  body { margin: 0; background: #23202e; color: #f6ecd4;
+         font-family: "Segoe UI", Arial, sans-serif; }
+  canvas { width: 1024px; height: 640px; max-width: 100vw;
+           display: block; margin: 0 auto; }
+  p { max-width: 1024px; margin: 0 auto; padding: 8px 16px;
+      font-size: 14px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<canvas id="cv" width="1024" height="640"></canvas>
+<p><strong>LONGSHADOW.</strong> One law: <strong>damage = shadow
+length × 2</strong>. A unit strikes whoever stands in its shadow for
+exactly that number — no miss roll, no dice, ever. At sunset every
+shadow grows 2 tiles, so where you stand when the light changes is
+the whole game. On the cover (battle 17/42, round 4) the Ogre's
+shadow grows 8 → 10 tiles = 20 damage and kills Sella at 18 HP,
+while Odric's 11 = 22 leaves the Ogre at 8 and Sella's 9 = 18 leaves
+the Mantis at 6. Three priced answers, computed live in
+<code>game/src/sim.js</code>: <strong>1</strong> let the sun set and
+lose Sella (ending the turn blind is this option — negative-EV by
+design), <strong>2</strong> step Sella into the standing stone's
+shade so she lives at 18 but her shadow shrinks 7 → 4 and the Mantis
+only falls to 16, or <strong>3</strong> raise Wren's lantern (relic
+1/3, Wren 26 → 20) to shrink foe shadows by 3 so Sella takes 10 and
+lives at 8. Stones block shadows, hills stretch them, water halves
+them, mirrors turn them, and 13 bosses move the sun itself.
+<strong>1/2/3</strong> take the priced option, <strong>E</strong>
+ends the turn, <strong>U</strong> undo, <strong>C</strong> codex,
+<strong>M</strong> campaign ledger, <strong>Esc</strong> battle.
+42 battles, 18 classes, 84 skills, 66 shadow combos, 13 bosses,
+38 relics, 26 foes, 20 terrains. Static files, no network request,
+keyboard and mouse.</p>
+<script src="src/data.js"></script>
+<script src="src/sim.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
